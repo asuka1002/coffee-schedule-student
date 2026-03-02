@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ 咖啡店社团排班系统 - 学生端</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- html2canvas库 for PNG导出 -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>☕ 咖啡店社团排班系统</h1>
+            <p class="subtitle">学生端</p>
+        </header>
+
+        <main class="main-content">
+            <!-- 基本信息表单 -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>📚 学生信息填写</h2>
+                </div>
+                <div class="card-body">
+                    <div class="form-grid">
+                        <div class="form-item">
+                            <label>姓名 <span class="required">*</span></label>
+                            <input type="text" id="studentName" placeholder="请输入姓名" />
+                        </div>
+                        <div class="form-item">
+                            <label>年级 <span class="required">*</span></label>
+                            <select id="studentGrade">
+                                <option value="">请选择年级</option>
+                                <option value="大一">大一</option>
+                                <option value="大二">大二</option>
+                                <option value="大三">大三</option>
+                                <option value="大四">大四</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 空课时间选择 -->
+            <section class="card">
+                <div class="card-header">
+                    <h2>📅 空课时间选择</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="setAllBusy()">全选有课</button>
+                        <button class="btn btn-secondary" onclick="setAllFree()">全选空课</button>
+                        <button class="btn btn-info" onclick="exportScheduleToPng()">导出PNG</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>说明：</strong>☑ 表示有课（不可排班），☐ 表示空课（可以排班）
+                    </div>
+
+                    <div class="time-block-container">
+                        <!-- 周一到周五时间块 -->
+                        <div class="time-block">
+                            <h3 class="block-title">周一到周五</h3>
+                            <div class="schedule-table" id="weekdayTable" contenteditable="true">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>时段</th>
+                                            <th>时间</th>
+                                            <th>周一</th>
+                                            <th>周二</th>
+                                            <th>周三</th>
+                                            <th>周四</th>
+                                            <th>周五</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="weekdayTableBody">
+                                        <!-- 动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 周末时间块 -->
+                        <div class="time-block">
+                            <h3 class="block-title">周末</h3>
+                            <div class="schedule-table" id="weekendTable" contenteditable="true">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>时段</th>
+                                            <th>时间</th>
+                                            <th>周六</th>
+                                            <th>周日</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="weekendTableBody">
+                                        <!-- 动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">已选空课：</span>
+                            <span class="stat-value" id="freeSlotCount">0</span> 个
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 操作按钮 -->
+            <section class="card action-card">
+                <div class="actions">
+                    <button class="btn btn-success" onclick="exportData()">📥 导出数据</button>
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📤 导入数据</button>
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".json"
+                        style="display: none"
+                        onchange="importData(event)"
+                    />
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
